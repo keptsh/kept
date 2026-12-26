@@ -1,0 +1,103 @@
+# kept
+
+One gateway and dashboard for every kept service, plus a Docker Compose file that runs them all.
+
+**Replaces:** nothing on its own. It is the front door for the kept services, which replace retired AWS services.
+
+Part of [kept](https://github.com/keptsh): open source that doesn't get shut down.
+
+## Quick start
+
+Docker Compose runs the gateway and every service. Clone the repos side by side:
+
+```sh
+mkdir keptsh && cd keptsh
+for r in kept transcode watch flags rules button inspect send; do
+  git clone https://github.com/keptsh/$r
+done
+cd kept
+cp .env.example .env    # optional: set KEPT_API_KEY, SMTP, webhooks
+docker compose up -d --build
+```
+
+Open http://localhost:8080 for the dashboard. Each service is at `http://localhost:8080/<service>/`, for example:
+
+```sh
+curl localhost:8080/transcode/2012-09-25/presets
+```
+
+Only the gateway publishes a port; the services talk to it over the Compose network. If the other repos are not in `..`, set `KEPT_SRC` to the folder that holds them.
+
+Just the gateway, with Docker:
+
+```sh
+docker build -t kept/kept .
+docker run -p 8080:8080 -e KEPT_TRANSCODE_URL=http://host.docker.internal:8081 kept/kept
+```
+
+Or with Go:
+
+```sh
+KEPT_TRANSCODE_URL=http://localhost:8081 go run .
+```
+
+## Services
+
+| Service | Path | Replaces | Retired |
+|---|---|---|---|
+| [transcode](https://github.com/keptsh/transcode) | `/transcode/` | Amazon Elastic Transcoder | Nov 13, 2025 |
+| [watch](https://github.com/keptsh/watch) | `/watch/` | Amazon Lookout for Metrics | Oct 10, 2025 |
+| [flags](https://github.com/keptsh/flags) | `/flags/` | Amazon CloudWatch Evidently | Oct 17, 2025 |
+| [rules](https://github.com/keptsh/rules) | `/rules/` | AWS IoT Events | May 20, 2026 |
+| [button](https://github.com/keptsh/button) | `/button/` | AWS IoT 1-Click | Jan 29, 2025 |
+| [inspect](https://github.com/keptsh/inspect) | `/inspect/` | Amazon Lookout for Vision | Oct 31, 2025 |
+| [send](https://github.com/keptsh/send) | `/send/` | Amazon Pinpoint (email) | Oct 30, 2026 |
+
+[starter](https://github.com/keptsh/starter) (replaces AWS CodeStar) is a CLI, so it is not behind the gateway.
+
+## API
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/healthz` | `{"ok":true,"service":"kept","version":"0.1.0"}` |
+| GET | `/` | Dashboard: each service's `/healthz` status, refreshed every 15 seconds |
+| GET | `/api/services` | The same status as JSON: name, path, configured, up, version, latency, error |
+| any | `/<service>/...` | Proxied to that service with the `/<service>` prefix removed. `502` if it is unreachable, `503` if its URL is not set |
+
+The proxy passes the `Authorization` header through, so when the gateway and the services share `KEPT_API_KEY` (as they do in the Compose file), one key works everywhere. It also sets `X-Forwarded-For`, `X-Forwarded-Host`, `X-Forwarded-Proto` and `X-Forwarded-Prefix`.
+
+### API key
+
+When `KEPT_API_KEY` is set, every route needs `Authorization: Bearer <key>`, except:
+
+- `/healthz` and each service's `/<service>/healthz`
+- links that services hand to other people: `/button/press/...` (button press URLs) and `/send/unsubscribe/...` (unsubscribe links in emails)
+
+Each service also checks the key itself, so these exceptions match what the services already allow.
+
+## Configuration
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | `8080` | Port to listen on |
+| `KEPT_API_KEY` | (unset) | If set, required as a Bearer token (see above) |
+| `KEPT_TRANSCODE_URL` | (unset) | Base URL of transcode, such as `http://transcode:8081` |
+| `KEPT_WATCH_URL` | (unset) | Base URL of watch |
+| `KEPT_FLAGS_URL` | (unset) | Base URL of flags |
+| `KEPT_RULES_URL` | (unset) | Base URL of rules |
+| `KEPT_BUTTON_URL` | (unset) | Base URL of button |
+| `KEPT_INSPECT_URL` | (unset) | Base URL of inspect |
+| `KEPT_SEND_URL` | (unset) | Base URL of send |
+
+A service whose URL is unset shows as "not configured" on the dashboard. The gateway keeps no data, so `KEPT_DATA` is not used here. The Compose file's own settings are listed in [.env.example](.env.example).
+
+## Development
+
+```sh
+go vet ./...
+go test ./...
+```
+
+## Licence
+
+AGPL-3.0-or-later. See [LICENSE](LICENSE).

@@ -1,0 +1,125 @@
+# kept: every service behind one gateway.
+#
+# Clone the kept repos side by side (kept, transcode, watch, flags, rules,
+# button, inspect, send), copy .env.example to .env, then from this repo:
+#
+#   docker compose up -d --build
+#
+# The dashboard is at http://localhost:8080 and each service is at
+# http://localhost:8080/<service>/. Only the gateway publishes a port.
+# Set KEPT_SRC if the other repos live somewhere other than "..".
+
+x-common-env: &common-env
+  KEPT_API_KEY: ${KEPT_API_KEY:-}
+  KEPT_DATA: /data
+
+services:
+  kept:
+    build: ${KEPT_SRC:-..}/kept
+    image: kept/kept:local
+    restart: unless-stopped
+    ports:
+      - "${KEPT_PORT:-8080}:8080"
+    environment:
+      KEPT_API_KEY: ${KEPT_API_KEY:-}
+      PORT: "8080"
+      KEPT_TRANSCODE_URL: http://transcode:8081
+      KEPT_WATCH_URL: http://watch:8082
+      KEPT_FLAGS_URL: http://flags:8083
+      KEPT_RULES_URL: http://rules:8084
+      KEPT_BUTTON_URL: http://button:8085
+      KEPT_INSPECT_URL: http://inspect:8086
+      KEPT_SEND_URL: http://send:8087
+    depends_on: [transcode, watch, flags, rules, button, inspect, send]
+
+  transcode:
+    build: ${KEPT_SRC:-..}/transcode
+    image: kept/transcode:local
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8081"
+      KEPT_WORKERS: ${KEPT_TRANSCODE_WORKERS:-1}
+    volumes:
+      - transcode-data:/data
+
+  watch:
+    build: ${KEPT_SRC:-..}/watch
+    image: kept/watch:local
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8082"
+      KEPT_WATCH_WEBHOOK_URL: ${KEPT_WATCH_WEBHOOK_URL:-}
+    volumes:
+      - watch-data:/data
+
+  flags:
+    build: ${KEPT_SRC:-..}/flags
+    image: kept/flags:local
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8083"
+    volumes:
+      - flags-data:/data
+
+  rules:
+    build: ${KEPT_SRC:-..}/rules
+    image: kept/rules:local
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8084"
+    volumes:
+      - rules-data:/data
+
+  button:
+    build: ${KEPT_SRC:-..}/button
+    image: kept/button:local
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8085"
+      KEPT_PUBLIC_URL: ${KEPT_PUBLIC_URL:-http://localhost:8080}/button
+    volumes:
+      - button-data:/data
+
+  inspect:
+    build: ${KEPT_SRC:-..}/inspect
+    image: kept/inspect:local
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8086"
+      KEPT_VISION_URL: ${KEPT_VISION_URL:-}
+      KEPT_VISION_KEY: ${KEPT_VISION_KEY:-}
+      KEPT_VISION_MODEL: ${KEPT_VISION_MODEL:-}
+    volumes:
+      - inspect-data:/data
+
+  send:
+    build: ${KEPT_SRC:-..}/send
+    image: kept/send:local
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8087"
+      KEPT_PUBLIC_URL: ${KEPT_PUBLIC_URL:-http://localhost:8080}/send
+      KEPT_SMTP_HOST: ${KEPT_SMTP_HOST:-}
+      KEPT_SMTP_PORT: ${KEPT_SMTP_PORT:-587}
+      KEPT_SMTP_USER: ${KEPT_SMTP_USER:-}
+      KEPT_SMTP_PASS: ${KEPT_SMTP_PASS:-}
+      KEPT_SMTP_FROM: ${KEPT_SMTP_FROM:-}
+      KEPT_SEND_RATE: ${KEPT_SEND_RATE:-}
+    volumes:
+      - send-data:/data
+
+volumes:
+  transcode-data:
+  watch-data:
+  flags-data:
+  rules-data:
+  button-data:
+  inspect-data:
+  send-data:
