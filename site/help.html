@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 kept contributors -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help · kept</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Answers about running kept, its API key and your data, and fixes for common errors.">
+<meta name="theme-color" content="#05041a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Help · kept">
+<meta property="og:description" content="Answers about running kept, its API key and your data, and fixes for common errors.">
+<meta property="og:image" content="/assets/kept-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kept.css">
+<script src="/kept.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><div class="mesh"></div><div class="grid"></div><div class="grain"></div></div>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="30" height="30">kept</a>
+  <nav aria-label="Main"><a href="/#services">Services</a><a href="/#why">Why</a><a href="/#how">How it works</a><a href="/#start">Quick start</a><a href="/help" aria-current="page">Help</a></nav>
+  <a class="btn small" href="https://github.com/keptsh/kept"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span>Star<span class="long"> us on GitHub</span></span></a>
+</header>
+<main id="main">
+  <div class="page-hero">
+    <p class="kicker">Help</p>
+    <h1>Questions, and what to do when it breaks.</h1>
+    <p>Answers come from the READMEs in each repo. If yours is not here, <a href="https://github.com/keptsh/kept/issues">open an issue</a>.</p>
+  </div>
+  <div class="docs">
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#running">Running it</a></li>
+        <li><a href="#keys">The API key</a></li>
+        <li><a href="#data">Your data</a></li>
+        <li><a href="#trouble">Troubleshooting</a></li>
+      </ol>
+    </nav>
+    <div class="doc">
+      <section id="basics" class="faq">
+        <h2>The basics</h2>
+        <details open>
+          <summary>What is kept?</summary>
+          <div><p>A set of self-hostable, open-source replacements for AWS services that Amazon has retired. Each one is a small Go service in its own repo with its own Docker image. A gateway, also called <code>kept</code>, puts them behind one address with a dashboard and one API key.</p></div>
+        </details>
+        <details>
+          <summary>Which services are there, and what do they replace?</summary>
+          <div>
+            <ul>
+              <li><b>transcode</b>: Amazon Elastic Transcoder (retired Nov 13, 2025)</li>
+              <li><b>watch</b>: Amazon Lookout for Metrics (Oct 10, 2025)</li>
+              <li><b>flags</b>: Amazon CloudWatch Evidently (Oct 17, 2025)</li>
+              <li><b>rules</b>: AWS IoT Events (May 20, 2026)</li>
+              <li><b>button</b>: AWS IoT 1-Click (Jan 29, 2025)</li>
+              <li><b>inspect</b>: Amazon Lookout for Vision (Oct 31, 2025)</li>
+              <li><b>send</b>: Amazon Pinpoint email (Oct 30, 2026)</li>
+              <li><b>starter</b>: AWS CodeStar (Jul 25, 2024), as a command-line tool</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Is it a drop-in replacement for the AWS API?</summary>
+          <div><p>Not in general. Each service covers the useful core of what it replaces, with its own small JSON API. Some keep familiar shapes where that helps: transcode uses Elastic Transcoder's <code>/2012-09-25/</code> paths and keeps the AWS ids of its built-in presets. Each README lists what is not included yet, so check it before you migrate.</p></div>
+        </details>
+        <details>
+          <summary>Does it cost anything?</summary>
+          <div><p>No. It is free software under the AGPL-3.0. You pay only for wherever you run it.</p></div>
+        </details>
+        <details>
+          <summary>Is kept made by Amazon?</summary>
+          <div><p>No. kept is an independent project and has no connection with Amazon. The AWS service names are used only to say what each kept service replaces. See <a href="/legal">Legal</a>.</p></div>
+        </details>
+        <details>
+          <summary>How can I help?</summary>
+          <div><p>Star the repos on <a href="https://github.com/keptsh">GitHub</a>, report bugs, and send pull requests. Each repo runs <code>go vet</code>, <code>go test</code> and a Docker build in CI.</p></div>
+        </details>
+      </section>
+
+      <section id="running" class="faq">
+        <h2>Running it</h2>
+        <details open>
+          <summary>What do I need?</summary>
+          <div><p><code>git</code> and Docker with Compose for the full setup. To run one service without Docker you need Go 1.22 or newer, and transcode also needs <code>ffmpeg</code> on your <code>PATH</code> (its Docker image already includes it).</p></div>
+        </details>
+        <details>
+          <summary>How do I start everything?</summary>
+          <div>
+<pre>mkdir keptsh &amp;&amp; cd keptsh
+for r in kept transcode watch flags rules button inspect send; do
+  git clone https://github.com/keptsh/$r
+done
+cd kept
+cp .env.example .env    # optional
+docker compose up -d --build</pre>
+            <p>Or use the <a href="/#install">one-line installer</a>, which does the same steps. The dashboard is at <code>http://localhost:8080</code>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I run just one service?</summary>
+          <div><p>Yes. Every repo has its own quick start, with Docker or <code>go run .</code>. For example, flags alone:</p>
+<pre>docker build -t kept-flags .
+docker run -p 8083:8083 -v flags-data:/data kept-flags</pre>
+          <p>Ports when run alone: transcode 8081, watch 8082, flags 8083, rules 8084, button 8085, inspect 8086, send 8087. The gateway is 8080.</p></div>
+        </details>
+        <details>
+          <summary>How do I change the gateway's port?</summary>
+          <div><p>Set <code>KEPT_PORT</code> in <code>.env</code>. If people reach kept at another address, set <code>KEPT_PUBLIC_URL</code> too: button press links and unsubscribe links are built from it.</p></div>
+        </details>
+        <details>
+          <summary>How do I update?</summary>
+          <div><p>Pull each repo, then rebuild:</p>
+<pre>cd keptsh
+for r in kept transcode watch flags rules button inspect send; do git -C $r pull; done
+cd kept &amp;&amp; docker compose up -d --build</pre></div>
+        </details>
+        <details>
+          <summary>How do I stop it?</summary>
+          <div><p><code>docker compose down</code> from the <code>kept</code> folder. Your data stays in its Docker volumes. Adding <code>-v</code> also deletes the volumes, and the data with them.</p></div>
+        </details>
+      </section>
+
+      <section id="keys" class="faq">
+        <h2>The API key</h2>
+        <details open>
+          <summary>How does the one API key work?</summary>
+          <div><p>Set <code>KEPT_API_KEY</code> in <code>.env</code>. The Compose file gives the same key to the gateway and every service, and the gateway passes your <code>Authorization</code> header through, so one key works everywhere:</p>
+<pre>curl -H "Authorization: Bearer $KEPT_API_KEY" localhost:8080/flags/flags</pre></div>
+        </details>
+        <details>
+          <summary>What works without the key?</summary>
+          <div><p><code>/healthz</code> on the gateway and on each service, button press links (<code>/button/press/…</code>), where the token in the link is the secret, and unsubscribe links in emails (<code>/send/unsubscribe/…</code>).</p></div>
+        </details>
+        <details>
+          <summary>Should I leave the key empty?</summary>
+          <div><p>Only on your own machine. Without a key, anyone who can reach the gateway can use every service. Set one before you put kept anywhere other people can reach.</p></div>
+        </details>
+      </section>
+
+      <section id="data" class="faq">
+        <h2>Your data</h2>
+        <details open>
+          <summary>Where is my data kept?</summary>
+          <div><p>Each service keeps its state in <code>KEPT_DATA</code> (<code>/data</code> in the containers), as a JSON file such as <code>flags.json</code> or <code>send.json</code>. inspect also keeps uploaded images there. In Compose, each service has its own named volume. The gateway keeps no data.</p></div>
+        </details>
+        <details>
+          <summary>Does kept send anything to you?</summary>
+          <div><p>No. The services contact only what you configure: your webhooks, your SMTP server, and, if you set <code>KEPT_VISION_URL</code>, a vision model endpoint for inspect. See <a href="/privacy">Privacy</a>.</p></div>
+        </details>
+        <details>
+          <summary>How do I back it up?</summary>
+          <div><p>Copy the contents of each service's data directory or volume. They are plain files.</p></div>
+        </details>
+      </section>
+
+      <section id="trouble">
+        <h2>Troubleshooting</h2>
+        <div class="trouble">
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p><code>docker compose up</code> fails to find a build context such as <code>../transcode</code>.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>The repos must sit side by side, with <code>kept</code> next to the others. Clone the missing ones, or set <code>KEPT_SRC</code> to the folder that holds them.</p></div>
+          </div>
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p><code>401</code> with <code>missing or invalid API key</code>.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>A key is set. Send <code>Authorization: Bearer &lt;key&gt;</code> with the same value as <code>KEPT_API_KEY</code> in <code>.env</code>. After changing <code>.env</code>, run <code>docker compose up -d</code> again.</p></div>
+          </div>
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p><code>502</code> with <code>&lt;service&gt; is unreachable</code>.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>The gateway cannot reach that service. Check it is running with <code>docker compose ps</code> and read its logs with <code>docker compose logs &lt;service&gt;</code>.</p></div>
+          </div>
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p><code>503</code> with <code>&lt;service&gt; is not configured</code>, or "not configured" on the dashboard.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>The gateway has no URL for it. Set <code>KEPT_&lt;NAME&gt;_URL</code>, for example <code>KEPT_SEND_URL=http://send:8087</code>. The Compose file sets all of them for you.</p></div>
+          </div>
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p>send answers <code>503</code> when you send a campaign.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>SMTP is not set up. Fill in <code>KEPT_SMTP_HOST</code>, <code>KEPT_SMTP_PORT</code>, <code>KEPT_SMTP_USER</code>, <code>KEPT_SMTP_PASS</code> and <code>KEPT_SMTP_FROM</code> in <code>.env</code>.</p></div>
+          </div>
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p>Button press links or unsubscribe links point at <code>localhost</code>.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>Set <code>KEPT_PUBLIC_URL</code> to the address people use to reach kept, such as <code>https://kept.example.com</code>.</p></div>
+          </div>
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p>inspect answers <code>409</code> when you detect.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>The project has no normal images yet. Upload a few known-good images first; they are labelled <code>normal</code> by default.</p></div>
+          </div>
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p>A transcode job ends in <code>Error</code>.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>Read the job's <code>StatusDetail</code>: it holds ffmpeg's error. Check that the input key exists in the pipeline's input directory. Jobs that were mid-transcode when the service stopped are marked <code>Error</code> too.</p></div>
+          </div>
+          <div class="fix">
+            <div class="sym"><b>Symptom</b><p>watch never reports an anomaly.</p></div>
+            <div class="cure"><b class="tag">Fix</b><p>It scores nothing until a metric has <code>KEPT_WATCH_WARMUP</code> points (10 by default). Lower <code>KEPT_WATCH_THRESHOLD</code> (3 by default) to make it more sensitive.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="30" height="30">kept</a>
+        <p class="motto">Open source that doesn't get shut down. Self-hostable, AGPL-3.0 replacements for retired AWS services.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="https://github.com/keptsh/transcode">transcode</a></li>
+          <li><a href="https://github.com/keptsh/watch">watch</a></li>
+          <li><a href="https://github.com/keptsh/flags">flags</a></li>
+          <li><a href="https://github.com/keptsh/rules">rules</a></li>
+          <li><a href="https://github.com/keptsh/button">button</a></li>
+          <li><a href="https://github.com/keptsh/inspect">inspect</a></li>
+          <li><a href="https://github.com/keptsh/send">send</a></li>
+          <li><a href="https://github.com/keptsh/starter">starter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Run it</h2>
+        <ul>
+          <li><a href="/#start">Quick start</a></li>
+          <li><a href="/install.sh">install.sh</a></li>
+          <li><a href="/help">Help and FAQ</a></li>
+          <li><a href="/help#trouble">Troubleshooting</a></li>
+          <li><a href="https://github.com/keptsh/kept">The gateway</a></li>
+          <li><a href="https://github.com/keptsh">GitHub organisation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>The small print</h2>
+        <ul>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/legal">Legal and trademarks</a></li>
+          <li><a href="https://github.com/keptsh/kept/blob/main/LICENSE">AGPL-3.0 licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>kept is an independent open-source project. It is not affiliated with, endorsed by or sponsored by Amazon. AWS and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates, used here only to say what each kept service replaces.</p>
+      <p>No cookies. No analytics.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 kept contributors -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy · kept</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The kept website collects nothing: no cookies, no analytics, no trackers.">
+<meta name="theme-color" content="#05041a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy · kept">
+<meta property="og:description" content="The kept website collects nothing: no cookies, no analytics, no trackers.">
+<meta property="og:image" content="/assets/kept-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kept.css">
+<script src="/kept.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><div class="mesh"></div><div class="grid"></div><div class="grain"></div></div>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="30" height="30">kept</a>
+  <nav aria-label="Main"><a href="/#services">Services</a><a href="/#why">Why</a><a href="/#how">How it works</a><a href="/#start">Quick start</a><a href="/help">Help</a></nav>
+  <a class="btn small" href="https://github.com/keptsh/kept"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span>Star<span class="long"> us on GitHub</span></span></a>
+</header>
+<main id="main">
+  <div class="page-hero">
+    <p class="kicker">Privacy</p>
+    <h1>This site collects nothing.</h1>
+    <p>No cookies, no analytics, no trackers, no accounts and no forms.</p>
+  </div>
+  <div class="prose">
+    <div class="card">
+      <p class="stamp">Last changed 26 December 2026</p>
+      <div class="zero"><b>0</b><p>cookies set, scripts from other sites loaded, and pieces of data we collect about you.</p></div>
+      <h2>This website</h2>
+      <p>Every file this site uses, including its two fonts, comes from this site. It loads nothing from other servers and stores nothing in your browser. Its one script copies commands to your clipboard when you press Copy, flips the service cards and plays the terminal; it sends nothing anywhere.</p>
+      <p>The site is hosted on <strong>Vercel</strong>. Like any web host, Vercel receives your request, including your IP address, to deliver the page, and may keep standard server logs under <a href="https://vercel.com/legal/privacy-policy">its own privacy policy</a>. We have not turned on any analytics there.</p>
+      <h2>Links to other sites</h2>
+      <p>Links to GitHub and elsewhere take you to sites with their own privacy policies.</p>
+      <h2>The install script</h2>
+      <p><code>install.sh</code> runs on your computer. It downloads the kept repositories from GitHub with <code>git</code>, and Docker then fetches the base images the Dockerfiles name from their registries. It sends nothing to us.</p>
+      <h2>The kept software</h2>
+      <p>kept runs on your own machines, so what it stores is yours, in the data directory you give it. It has no telemetry. The services contact only what you configure: the webhook URLs you add, your SMTP server for send, and the vision model endpoint for inspect if you set <code>KEPT_VISION_URL</code>. What you send to those is governed by whoever runs them.</p>
+      <h2>Questions</h2>
+      <p>Ask in an <a href="https://github.com/keptsh/kept/issues">issue on GitHub</a>.</p>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="30" height="30">kept</a>
+        <p class="motto">Open source that doesn't get shut down. Self-hostable, AGPL-3.0 replacements for retired AWS services.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="https://github.com/keptsh/transcode">transcode</a></li>
+          <li><a href="https://github.com/keptsh/watch">watch</a></li>
+          <li><a href="https://github.com/keptsh/flags">flags</a></li>
+          <li><a href="https://github.com/keptsh/rules">rules</a></li>
+          <li><a href="https://github.com/keptsh/button">button</a></li>
+          <li><a href="https://github.com/keptsh/inspect">inspect</a></li>
+          <li><a href="https://github.com/keptsh/send">send</a></li>
+          <li><a href="https://github.com/keptsh/starter">starter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Run it</h2>
+        <ul>
+          <li><a href="/#start">Quick start</a></li>
+          <li><a href="/install.sh">install.sh</a></li>
+          <li><a href="/help">Help and FAQ</a></li>
+          <li><a href="/help#trouble">Troubleshooting</a></li>
+          <li><a href="https://github.com/keptsh/kept">The gateway</a></li>
+          <li><a href="https://github.com/keptsh">GitHub organisation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>The small print</h2>
+        <ul>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/legal">Legal and trademarks</a></li>
+          <li><a href="https://github.com/keptsh/kept/blob/main/LICENSE">AGPL-3.0 licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>kept is an independent open-source project. It is not affiliated with, endorsed by or sponsored by Amazon. AWS and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates, used here only to say what each kept service replaces.</p>
+      <p>No cookies. No analytics.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

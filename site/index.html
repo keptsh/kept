@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 kept contributors -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kept · Open source that doesn't get shut down</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Self-hostable, AGPL-3.0 open-source replacements for retired AWS services, written in Go. One Docker image per service, one gateway, one API key.">
+<meta name="theme-color" content="#05041a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="kept · Open source that doesn't get shut down">
+<meta property="og:description" content="Self-hostable, AGPL-3.0 open-source replacements for retired AWS services, written in Go. One Docker image per service, one gateway, one API key.">
+<meta property="og:image" content="/assets/kept-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kept.css">
+<script src="/kept.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><div class="mesh"></div><div class="grid"></div><div class="grain"></div></div>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="30" height="30">kept</a>
+  <nav aria-label="Main"><a href="/#services">Services</a><a href="/#why">Why</a><a href="/#how">How it works</a><a href="/#start">Quick start</a><a href="/help">Help</a></nav>
+  <a class="btn small" href="https://github.com/keptsh/kept"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span>Star<span class="long"> us on GitHub</span></span></a>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <ul class="eyebrow" aria-label="At a glance">
+        <li>AGPL-3.0</li><li>written in Go</li><li>one Docker image per service</li>
+      </ul>
+      <h1 id="hero-title">Open source that <span class="shine">doesn't get shut down.</span></h1>
+      <p class="lede">Amazon retired them. <b>kept</b> brings them back as small, self-hostable services you run yourself, behind one gateway with a dashboard and one API key.</p>
+      <div class="actions">
+        <a class="btn" href="#start">Quick start</a>
+        <a class="btn ghost" href="#services">See the graveyard</a>
+      </div>
+      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/keptsh/kept/main/site/install.sh | sh</code><button class="copy" type="button" hidden>Copy</button></div>
+      <p class="note">Clones the repos side by side and runs <code>docker compose up</code>. <a href="/install.sh">Read the script</a> first.</p>
+    </div>
+    <figure class="rise">
+      <div class="term" aria-label="A terminal starting kept with Docker Compose">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/keptsh/kept</span></div>
+<pre><span class="l"><span class="p">$</span> <span class="hl">docker compose up -d --build</span></span><span class="l dim">[+] Building 8/8</span><span class="l"> <span class="ok">✔</span> kept/kept:local        <span class="dim">Built</span></span><span class="l"> <span class="ok">✔</span> kept/transcode:local   <span class="dim">Built</span></span><span class="l dim"> …</span><span class="l dim">[+] Running 16/16</span><span class="l"> <span class="ok">✔</span> Network kept_default    <span class="dim">Created</span></span><span class="l"> <span class="ok">✔</span> Container kept-transcode-1  <span class="dim">Started</span></span><span class="l"> <span class="ok">✔</span> Container kept-watch-1      <span class="dim">Started</span></span><span class="l"> <span class="ok">✔</span> Container kept-flags-1      <span class="dim">Started</span></span><span class="l"> <span class="ok">✔</span> Container kept-rules-1      <span class="dim">Started</span></span><span class="l"> <span class="ok">✔</span> Container kept-button-1     <span class="dim">Started</span></span><span class="l"> <span class="ok">✔</span> Container kept-inspect-1    <span class="dim">Started</span></span><span class="l"> <span class="ok">✔</span> Container kept-send-1       <span class="dim">Started</span></span><span class="l"> <span class="ok">✔</span> Container kept-kept-1       <span class="dim">Started</span></span><span class="l"> </span><span class="l"><span class="p">$</span> <span class="hl">curl -s localhost:8080/healthz</span></span><span class="l">{<span class="k">"ok"</span>:true,<span class="k">"service"</span>:<span class="k">"kept"</span>,<span class="k">"version"</span>:<span class="k">"0.1.0"</span>}</span><span class="l"><span class="p">$</span> <span class="cursor"></span></span></pre>
+      </div>
+      <figcaption class="term-caption">An illustration of what Compose prints. The dashboard is then at <code>localhost:8080</code>.</figcaption>
+    </figure>
+  </section>
+
+  <div class="marquee" aria-label="Retired AWS services and the kept service that replaces each">
+    <ul><li><s>AWS CodeStar · Jul 25, 2024</s><span aria-hidden="true">→</span><b>kept/starter</b></li><li><s>AWS IoT 1-Click · Jan 29, 2025</s><span aria-hidden="true">→</span><b>kept/button</b></li><li><s>Amazon Lookout for Metrics · Oct 10, 2025</s><span aria-hidden="true">→</span><b>kept/watch</b></li><li><s>Amazon CloudWatch Evidently · Oct 17, 2025</s><span aria-hidden="true">→</span><b>kept/flags</b></li><li><s>Amazon Lookout for Vision · Oct 31, 2025</s><span aria-hidden="true">→</span><b>kept/inspect</b></li><li><s>Amazon Elastic Transcoder · Nov 13, 2025</s><span aria-hidden="true">→</span><b>kept/transcode</b></li><li><s>AWS IoT Events · May 20, 2026</s><span aria-hidden="true">→</span><b>kept/rules</b></li><li><s>Amazon Pinpoint (email) · Oct 30, 2026</s><span aria-hidden="true">→</span><b>kept/send</b></li>
+<li aria-hidden="true"><s>AWS CodeStar · Jul 25, 2024</s><span aria-hidden="true">→</span><b>kept/starter</b></li><li aria-hidden="true"><s>AWS IoT 1-Click · Jan 29, 2025</s><span aria-hidden="true">→</span><b>kept/button</b></li><li aria-hidden="true"><s>Amazon Lookout for Metrics · Oct 10, 2025</s><span aria-hidden="true">→</span><b>kept/watch</b></li><li aria-hidden="true"><s>Amazon CloudWatch Evidently · Oct 17, 2025</s><span aria-hidden="true">→</span><b>kept/flags</b></li><li aria-hidden="true"><s>Amazon Lookout for Vision · Oct 31, 2025</s><span aria-hidden="true">→</span><b>kept/inspect</b></li><li aria-hidden="true"><s>Amazon Elastic Transcoder · Nov 13, 2025</s><span aria-hidden="true">→</span><b>kept/transcode</b></li><li aria-hidden="true"><s>AWS IoT Events · May 20, 2026</s><span aria-hidden="true">→</span><b>kept/rules</b></li><li aria-hidden="true"><s>Amazon Pinpoint (email) · Oct 30, 2026</s><span aria-hidden="true">→</span><b>kept/send</b></li></ul>
+  </div>
+
+  <section class="section" id="services" aria-labelledby="yard-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">The graveyard</p>
+        <h2 id="yard-title">Eight services Amazon retired. Eight kept alive.</h2>
+        <p>Each card is a service that is gone from AWS, oldest first. Hover, tap or tab to one to see what runs in its place.</p>
+      </div>
+      <ul class="yard">
+      <li class="tomb">
+        <div class="tomb-in">
+          <div class="face rip">
+            <span class="cross" aria-hidden="true">R · I · P</span>
+            <h3>AWS CodeStar</h3>
+            <p class="was">retired by Amazon</p>
+            <p class="date"><s>Jul 25, 2024</s></p>
+            <span class="hint" aria-hidden="true">hover to revive ↻</span>
+            <i class="grass" aria-hidden="true"></i>
+          </div>
+          <div class="face alive">
+            <span class="badge">kept alive</span>
+            <h3><small>kept/</small>starter</h3>
+            <p>Scaffolds a new project, with a CI workflow and Dockerfile, from templates built into one binary.</p>
+            <dl><dt>runs as</dt><dd>a CLI</dd><dt>binary</dt><dd>kept-starter</dd><dt>notes</dt><dd>go-api · static-site · node-api</dd></dl>
+            <a href="https://github.com/keptsh/starter">github.com/keptsh/starter →</a>
+          </div>
+        </div>
+      </li>
+      <li class="tomb">
+        <div class="tomb-in">
+          <div class="face rip">
+            <span class="cross" aria-hidden="true">R · I · P</span>
+            <h3>AWS IoT 1-Click</h3>
+            <p class="was">retired by Amazon</p>
+            <p class="date"><s>Jan 29, 2025</s></p>
+            <span class="hint" aria-hidden="true">hover to revive ↻</span>
+            <i class="grass" aria-hidden="true"></i>
+          </div>
+          <div class="face alive">
+            <span class="badge">kept alive</span>
+            <h3><small>kept/</small>button</h3>
+            <p>Virtual IoT buttons: every button gets a secret URL, and pressing it fires your webhooks.</p>
+            <dl><dt>port</dt><dd>8085</dd><dt>gateway</dt><dd>/button/</dd><dt>notes</dt><dd>single · double · long</dd></dl>
+            <a href="https://github.com/keptsh/button">github.com/keptsh/button →</a>
+          </div>
+        </div>
+      </li>
+      <li class="tomb">
+        <div class="tomb-in">
+          <div class="face rip">
+            <span class="cross" aria-hidden="true">R · I · P</span>
+            <h3>Amazon Lookout for Metrics</h3>
+            <p class="was">retired by Amazon</p>
+            <p class="date"><s>Oct 10, 2025</s></p>
+            <span class="hint" aria-hidden="true">hover to revive ↻</span>
+            <i class="grass" aria-hidden="true"></i>
+          </div>
+          <div class="face alive">
+            <span class="badge">kept alive</span>
+            <h3><small>kept/</small>watch</h3>
+            <p>Post numbers, get told when one looks wrong. EWMA z-score detection with webhook alerts.</p>
+            <dl><dt>port</dt><dd>8082</dd><dt>gateway</dt><dd>/watch/</dd><dt>notes</dt><dd>Discord · Slack webhooks</dd></dl>
+            <a href="https://github.com/keptsh/watch">github.com/keptsh/watch →</a>
+          </div>
+        </div>
+      </li>
+      <li class="tomb">
+        <div class="tomb-in">
+          <div class="face rip">
+            <span class="cross" aria-hidden="true">R · I · P</span>
+            <h3>Amazon CloudWatch Evidently</h3>
+            <p class="was">retired by Amazon</p>
+            <p class="date"><s>Oct 17, 2025</s></p>
+            <span class="hint" aria-hidden="true">hover to revive ↻</span>
+            <i class="grass" aria-hidden="true"></i>
+          </div>
+          <div class="face alive">
+            <span class="badge">kept alive</span>
+            <h3><small>kept/</small>flags</h3>
+            <p>Feature flags and A/B experiments with deterministic percentage rollouts.</p>
+            <dl><dt>port</dt><dd>8083</dd><dt>gateway</dt><dd>/flags/</dd><dt>notes</dt><dd>FNV-1a buckets</dd></dl>
+            <a href="https://github.com/keptsh/flags">github.com/keptsh/flags →</a>
+          </div>
+        </div>
+      </li>
+      <li class="tomb">
+        <div class="tomb-in">
+          <div class="face rip">
+            <span class="cross" aria-hidden="true">R · I · P</span>
+            <h3>Amazon Lookout for Vision</h3>
+            <p class="was">retired by Amazon</p>
+            <p class="date"><s>Oct 31, 2025</s></p>
+            <span class="hint" aria-hidden="true">hover to revive ↻</span>
+            <i class="grass" aria-hidden="true"></i>
+          </div>
+          <div class="face alive">
+            <span class="badge">kept alive</span>
+            <h3><small>kept/</small>inspect</h3>
+            <p>Upload known-good images, then check new ones against them. Optional vision-model second opinion.</p>
+            <dl><dt>port</dt><dd>8086</dd><dt>gateway</dt><dd>/inspect/</dd><dt>notes</dt><dd>PNG · JPEG · GIF</dd></dl>
+            <a href="https://github.com/keptsh/inspect">github.com/keptsh/inspect →</a>
+          </div>
+        </div>
+      </li>
+      <li class="tomb">
+        <div class="tomb-in">
+          <div class="face rip">
+            <span class="cross" aria-hidden="true">R · I · P</span>
+            <h3>Amazon Elastic Transcoder</h3>
+            <p class="was">retired by Amazon</p>
+            <p class="date"><s>Nov 13, 2025</s></p>
+            <span class="hint" aria-hidden="true">hover to revive ↻</span>
+            <i class="grass" aria-hidden="true"></i>
+          </div>
+          <div class="face alive">
+            <span class="badge">kept alive</span>
+            <h3><small>kept/</small>transcode</h3>
+            <p>Video and audio transcoding with an Elastic Transcoder-shaped API, powered by ffmpeg.</p>
+            <dl><dt>port</dt><dd>8081</dd><dt>gateway</dt><dd>/transcode/</dd><dt>notes</dt><dd>2012-09-25 API paths</dd></dl>
+            <a href="https://github.com/keptsh/transcode">github.com/keptsh/transcode →</a>
+          </div>
+        </div>
+      </li>
+      <li class="tomb">
+        <div class="tomb-in">
+          <div class="face rip">
+            <span class="cross" aria-hidden="true">R · I · P</span>
+            <h3>AWS IoT Events</h3>
+            <p class="was">retired by Amazon</p>
+            <p class="date"><s>May 20, 2026</s></p>
+            <span class="hint" aria-hidden="true">hover to revive ↻</span>
+            <i class="grass" aria-hidden="true"></i>
+          </div>
+          <div class="face alive">
+            <span class="badge">kept alive</span>
+            <h3><small>kept/</small>rules</h3>
+            <p>Feed JSON in, run per-device state machines, fire webhooks on transitions.</p>
+            <dl><dt>port</dt><dd>8084</dd><dt>gateway</dt><dd>/rules/</dd><dt>notes</dt><dd>== != < > && ||</dd></dl>
+            <a href="https://github.com/keptsh/rules">github.com/keptsh/rules →</a>
+          </div>
+        </div>
+      </li>
+      <li class="tomb">
+        <div class="tomb-in">
+          <div class="face rip">
+            <span class="cross" aria-hidden="true">R · I · P</span>
+            <h3>Amazon Pinpoint (email)</h3>
+            <p class="was">retired by Amazon</p>
+            <p class="date"><s>Oct 30, 2026</s></p>
+            <span class="hint" aria-hidden="true">hover to revive ↻</span>
+            <i class="grass" aria-hidden="true"></i>
+          </div>
+          <div class="face alive">
+            <span class="badge">kept alive</span>
+            <h3><small>kept/</small>send</h3>
+            <p>Contacts, tag segments, &#123;&#123;var&#125;&#125; templates and rate-limited SMTP campaigns with one-click unsubscribe.</p>
+            <dl><dt>port</dt><dd>8087</dd><dt>gateway</dt><dd>/send/</dd><dt>notes</dt><dd>SMTP · RFC 8058</dd></dl>
+            <a href="https://github.com/keptsh/send">github.com/keptsh/send →</a>
+          </div>
+        </div>
+      </li>
+      </ul>
+      <p class="yard-foot">Dates are when each AWS service was retired. kept keeps a few of the old shapes where it helps, such as Elastic Transcoder's preset ids and <code>2012-09-25</code> paths; each README says what is and is not covered.</p>
+    </div>
+  </section>
+
+  <section class="story" id="why" aria-label="Why kept exists">
+    <div class="chapter ch1">
+      <div class="wrap">
+        <div>
+          <p class="step">01 · The notice</p>
+          <h2>It starts with an email.</h2>
+          <p>A service you built on is reaching end of support. There is a date. After it, the console and the API stop answering.</p>
+        </div>
+        <div class="notice rise" role="img" aria-label="An illustration of a generic end-of-support notice">
+          <div class="from"><span>Cloud provider</span><span>Service update</span></div>
+          <strong>This service is reaching end of support</strong>
+          <p>After the retirement date you will no longer be able to use the service's console or API. We recommend you migrate your workloads before then.</p>
+          <span class="warn">Action required</span>
+        </div>
+      </div>
+    </div>
+    <div class="chapter ch2">
+      <div class="wrap">
+        <div>
+          <p class="step">02 · The silence</p>
+          <h2>Then the things you wired to it go quiet.</h2>
+          <p>Nothing you wrote changed. The thing underneath it was switched off.</p>
+        </div>
+        <ul class="breaks rise">
+          <li><b>✕ jobs</b> the transcoding queue stops taking work</li>
+          <li><b>✕ flags</b> rollouts freeze at whatever percentage they were</li>
+          <li><b>✕ alerts</b> no one hears that a metric went strange</li>
+          <li><b>✕ devices</b> the button on the wall presses into nothing</li>
+          <li><b>✕ mail</b> the campaign never goes out</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chapter ch3">
+      <div class="wrap">
+        <div>
+          <p class="step">03 · kept</p>
+          <p class="big">Run it <span>yourself.</span></p>
+        </div>
+        <ul class="promises rise">
+          <li><b>Yours to run.</b> Every service is a Docker image you host, on a laptop, a VPS or your own cloud.</li>
+          <li><b>Yours to keep.</b> AGPL-3.0 means the code stays open, including changes anyone serves over a network.</li>
+          <li><b>Small on purpose.</b> Each service is one small Go program with no dependencies beyond the standard library, with tests and CI.</li>
+          <li><b>One front door.</b> A gateway puts them all at one address, with one API key and a status dashboard.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">How it fits together</p>
+        <h2 id="how-title">One gateway. One key. Every service behind it.</h2>
+        <p>The <code>kept</code> gateway reverse-proxies <code>/&lt;service&gt;/…</code> to each service and shows their health on a dashboard. In the Compose setup only the gateway publishes a port.</p>
+      </div>
+      <div class="wire rise">
+        <div class="node">
+          <h3>your app</h3>
+          <p>curl, a script or a backend, sending <code>Authorization: Bearer $KEPT_API_KEY</code></p>
+        </div>
+        <div class="pipe" aria-hidden="true"></div>
+        <div class="node gw">
+          <img src="/assets/kept-64.png" alt="" width="40" height="40">
+          <h3>kept · :8080</h3>
+          <p>Gateway and dashboard</p>
+          <ul>
+            <li><code>/</code> dashboard</li>
+            <li><code>/api/services</code> status JSON</li>
+            <li><code>/&lt;service&gt;/…</code> proxy</li>
+          </ul>
+        </div>
+        <div class="pipe" aria-hidden="true"></div>
+        <ul class="svc-list" aria-label="Services behind the gateway">
+          <li><b>transcode</b><span>:8081</span></li>
+          <li><b>watch</b><span>:8082</span></li>
+          <li><b>flags</b><span>:8083</span></li>
+          <li><b>rules</b><span>:8084</span></li>
+          <li><b>button</b><span>:8085</span></li>
+          <li><b>inspect</b><span>:8086</span></li>
+          <li><b>send</b><span>:8087</span></li>
+          <li><b>starter</b><span>CLI</span></li>
+        </ul>
+      </div>
+      <div class="facts">
+        <div><b>One image each</b><p>Multi-stage Dockerfiles, run as a non-root user.</p></div>
+        <div><b>Config by env</b><p><code>PORT</code>, <code>KEPT_DATA</code>, <code>KEPT_API_KEY</code>, plus a few per service.</p></div>
+        <div><b>JSON in, JSON out</b><p>Errors are <code>{"error":"…"}</code> with a real status code.</p></div>
+        <div><b>Health built in</b><p>Every service answers <code>GET /healthz</code>, no key needed.</p></div>
+      </div>
+
+      <figure class="dash rise">
+        <div class="dash-bar"><span class="url">localhost:8080</span><span>refreshes every 15s</span></div>
+        <div class="dash-body">
+          <table>
+            <caption class="visually-hidden">What the kept dashboard lists for each service</caption>
+            <thead><tr><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Replaces</th><th scope="col">Path</th></tr></thead>
+            <tbody>
+              <tr><td>transcode</td><td class="state">up · v0.1.0</td><td>Amazon Elastic Transcoder</td><td><code>/transcode/</code></td></tr>
+              <tr><td>watch</td><td class="state">up · v0.1.0</td><td>Amazon Lookout for Metrics</td><td><code>/watch/</code></td></tr>
+              <tr><td>flags</td><td class="state">up · v0.1.0</td><td>Amazon CloudWatch Evidently</td><td><code>/flags/</code></td></tr>
+              <tr><td>rules</td><td class="state">up · v0.1.0</td><td>AWS IoT Events</td><td><code>/rules/</code></td></tr>
+              <tr><td>button</td><td class="state">up · v0.1.0</td><td>AWS IoT 1-Click</td><td><code>/button/</code></td></tr>
+              <tr><td>inspect</td><td class="state">up · v0.1.0</td><td>Amazon Lookout for Vision</td><td><code>/inspect/</code></td></tr>
+              <tr><td>send</td><td class="state">up · v0.1.0</td><td>Amazon Pinpoint (email)</td><td><code>/send/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="dash-cap">A drawing of the dashboard's columns, not a screenshot. The real one also shows each service's latency and the retirement date.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="api" aria-labelledby="api-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">A first request</p>
+        <h2 id="api-title">Pick a service. Send it something.</h2>
+        <p>Every example goes through the gateway at <code>localhost:8080</code>. They are trimmed from each service's README, which has the full API table.</p>
+      </div>
+      <div class="api">
+        <div class="tabs" role="tablist" aria-label="Services" aria-orientation="vertical"></div>
+        <div class="panels">
+          <section class="panel" id="p-transcode" data-name="transcode" data-sub="video, audio">
+            <header><h3>transcode</h3><a href="https://github.com/keptsh/transcode">README →</a></header>
+<pre><span class="c"># a pipeline reads from data/in and writes to data/out</span>
+curl -X POST localhost:8080/transcode/2012-09-25/pipelines \
+  -d <span class="s">'{"Name":"videos","InputBucket":"in","OutputBucket":"out"}'</span>
+
+<span class="c"># 720p mp4 with a built-in preset that keeps its AWS id</span>
+curl -X POST localhost:8080/transcode/2012-09-25/jobs -d <span class="s">'{
+  "PipelineId": "&lt;pipeline Id&gt;",
+  "Input": {"Key": "movie.mov"},
+  "Outputs": [{"Key": "720p.mp4", "PresetId": "1351620000001-000010"}]}'</span></pre>
+          </section>
+          <section class="panel" id="p-watch" data-name="watch" data-sub="anomalies">
+            <header><h3>watch</h3><a href="https://github.com/keptsh/watch">README →</a></header>
+<pre>curl -X POST localhost:8080/watch/metrics/cpu/points -d <span class="s">'{"value": 41.5}'</span>
+curl localhost:8080/watch/anomalies
+
+<span class="c"># alerts go to KEPT_WATCH_WEBHOOK_URL (Discord or Slack) when |z| &gt; 3</span></pre>
+          </section>
+          <section class="panel" id="p-flags" data-name="flags" data-sub="flags, A/B">
+            <header><h3>flags</h3><a href="https://github.com/keptsh/flags">README →</a></header>
+<pre>curl -X POST localhost:8080/flags/flags -d <span class="s">'{
+  "name": "new-checkout",
+  "variations": [{"name": "off", "value": false}, {"name": "on", "value": true}],
+  "splits": [{"variation": "off", "weight": 90}, {"variation": "on", "weight": 10}]
+}'</span>
+curl -X POST localhost:8080/flags/evaluate -d <span class="s">'{"flag": "new-checkout", "entity_id": "user-42"}'</span>
+<span class="c"># {"flag":"new-checkout","entity_id":"user-42","variation":"off","value":false,"reason":"split"}</span></pre>
+          </section>
+          <section class="panel" id="p-rules" data-name="rules" data-sub="state machines">
+            <header><h3>rules</h3><a href="https://github.com/keptsh/rules">README →</a></header>
+<pre><span class="c"># after creating a detector model that listens to "telemetry"</span>
+curl -X POST localhost:8080/rules/inputs/telemetry \
+  -d <span class="s">'{"device": {"id": "pump-1"}, "temp": 91}'</span>
+curl localhost:8080/rules/detector-models/overheat/detectors
+
+<span class="c"># conditions look like: temp &gt; 80 &amp;&amp; status == "running"</span></pre>
+          </section>
+          <section class="panel" id="p-button" data-name="button" data-sub="webhooks">
+            <header><h3>button</h3><a href="https://github.com/keptsh/button">README →</a></header>
+<pre>curl -X POST localhost:8080/button/buttons \
+  -d <span class="s">'{"name":"Doorbell","webhooks":["https://discord.com/api/webhooks/..."]}'</span>
+<span class="c"># =&gt; {"id":"…","token":"…","press_url":"…/press/&lt;token&gt;", …}</span>
+
+curl <span class="s">"localhost:8080/button/press/&lt;token&gt;?type=double"</span></pre>
+          </section>
+          <section class="panel" id="p-inspect" data-name="inspect" data-sub="images">
+            <header><h3>inspect</h3><a href="https://github.com/keptsh/inspect">README →</a></header>
+<pre>curl -X POST localhost:8080/inspect/projects -d <span class="s">'{"name":"bolts"}'</span>
+curl -X POST localhost:8080/inspect/projects/bolts/images \
+  --data-binary @good1.png -H <span class="s">'Content-Type: image/png'</span>
+curl -X POST localhost:8080/inspect/projects/bolts/detect --data-binary @new.jpg
+<span class="c"># =&gt; {"is_anomalous":false,"anomaly_score":0.031,"threshold":0.1,…}</span></pre>
+          </section>
+          <section class="panel" id="p-send" data-name="send" data-sub="email">
+            <header><h3>send</h3><a href="https://github.com/keptsh/send">README →</a></header>
+<pre>curl localhost:8080/send/contacts -d <span class="s">'{"email":"ada@example.com","name":"Ada","tags":["news"]}'</span>
+curl localhost:8080/send/segments -d <span class="s">'{"name":"Newsletter","tags":["news"]}'</span>
+curl localhost:8080/send/templates -d <span class="s">'{"name":"Dec","subject":"News for {{name}}","text":"Hi {{name}}"}'</span>
+curl localhost:8080/send/campaigns -d <span class="s">'{"name":"December","template_id":"TPL","segment_id":"SEG"}'</span>
+curl -X POST localhost:8080/send/campaigns/CMP/send   <span class="c"># needs KEPT_SMTP_HOST</span></pre>
+          </section>
+          <section class="panel" id="p-starter" data-name="starter" data-sub="CLI">
+            <header><h3>starter</h3><a href="https://github.com/keptsh/starter">README →</a></header>
+<pre><span class="c"># a CLI, so it runs on its own rather than behind the gateway</span>
+go build -o kept-starter .
+./kept-starter list
+./kept-starter new go-api orders -module github.com/acme/orders
+cd orders &amp;&amp; go test ./...</pre>
+          </section>
+        </div>
+      </div>
+      <p class="api-note">With <code>KEPT_API_KEY</code> set, add <code>-H "Authorization: Bearer $KEPT_API_KEY"</code> to each request. Health checks, button press links and unsubscribe links work without it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Quick start</p>
+        <h2 id="start-title">From nothing to a dashboard in four steps.</h2>
+        <p>You need <code>git</code> and Docker with Compose. Every service builds from its own repo, so they sit side by side in one folder.</p>
+      </div>
+      <div class="start">
+        <ol class="steps">
+          <li>
+            <h3>Clone the repos side by side</h3>
+<pre>mkdir keptsh &amp;&amp; cd keptsh
+for r in kept transcode watch flags rules button inspect send; do
+  git clone https://github.com/keptsh/$r
+done</pre>
+          </li>
+          <li>
+            <h3>Copy the settings (optional)</h3>
+            <p>Set <code>KEPT_API_KEY</code>, your SMTP server, webhooks. Everything in it is optional.</p>
+<pre>cd kept
+cp .env.example .env</pre>
+          </li>
+          <li>
+            <h3>Start everything</h3>
+<pre>docker compose up -d --build</pre>
+          </li>
+          <li>
+            <h3>Open the dashboard</h3>
+            <p>Go to <a href="http://localhost:8080">http://localhost:8080</a>. Each service is at <code>http://localhost:8080/&lt;service&gt;/</code>.</p>
+<pre>curl localhost:8080/transcode/2012-09-25/presets</pre>
+          </li>
+        </ol>
+        <aside class="oneline" id="install" aria-labelledby="install-title">
+          <h3 id="install-title">Or in one line.</h3>
+          <p>On Linux or macOS, paste it into a terminal:</p>
+          <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/keptsh/kept/main/site/install.sh | sh</code><button class="copy" type="button" hidden>Copy</button></div>
+          <ul>
+            <li>Checks that <code>git</code> and Docker Compose are there.</li>
+            <li>Clones the repos into <code>./keptsh</code>, skipping any that are already there.</li>
+            <li>Copies <code>.env.example</code> to <code>.env</code> if you have none.</li>
+            <li>Runs <code>docker compose up -d --build</code>, printing each command first.</li>
+          </ul>
+          <p>Set <code>KEPT_DIR</code> to clone somewhere else, or <code>KEPT_NO_UP=1</code> to clone without starting. <a href="/install.sh">Read the script</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <img src="/assets/apple-touch-icon.png" alt="The kept logo: a white geometric k on an indigo-to-blue square" width="96" height="96">
+      <h2 id="cta-title">Keep the services you depend on.</h2>
+      <p>kept is free, AGPL-3.0, and built in the open. If it saves something of yours from a shutdown, a star helps other people find it.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/keptsh/kept">Star us on GitHub</a>
+        <a class="btn ghost" href="/help">Read the FAQ</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="30" height="30">kept</a>
+        <p class="motto">Open source that doesn't get shut down. Self-hostable, AGPL-3.0 replacements for retired AWS services.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="https://github.com/keptsh/transcode">transcode</a></li>
+          <li><a href="https://github.com/keptsh/watch">watch</a></li>
+          <li><a href="https://github.com/keptsh/flags">flags</a></li>
+          <li><a href="https://github.com/keptsh/rules">rules</a></li>
+          <li><a href="https://github.com/keptsh/button">button</a></li>
+          <li><a href="https://github.com/keptsh/inspect">inspect</a></li>
+          <li><a href="https://github.com/keptsh/send">send</a></li>
+          <li><a href="https://github.com/keptsh/starter">starter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Run it</h2>
+        <ul>
+          <li><a href="/#start">Quick start</a></li>
+          <li><a href="/install.sh">install.sh</a></li>
+          <li><a href="/help">Help and FAQ</a></li>
+          <li><a href="/help#trouble">Troubleshooting</a></li>
+          <li><a href="https://github.com/keptsh/kept">The gateway</a></li>
+          <li><a href="https://github.com/keptsh">GitHub organisation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>The small print</h2>
+        <ul>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/legal">Legal and trademarks</a></li>
+          <li><a href="https://github.com/keptsh/kept/blob/main/LICENSE">AGPL-3.0 licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>kept is an independent open-source project. It is not affiliated with, endorsed by or sponsored by Amazon. AWS and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates, used here only to say what each kept service replaces.</p>
+      <p>No cookies. No analytics.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
