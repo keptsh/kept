@@ -7,7 +7,7 @@
 <title>Privacy · kept</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The kept website collects nothing: no cookies, no analytics, no trackers.">
-<meta name="theme-color" content="#05041a">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacy · kept">
 <meta property="og:description" content="The kept website collects nothing: no cookies, no analytics, no trackers.">
@@ -22,24 +22,30 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="backdrop" aria-hidden="true"><div class="mesh"></div><div class="grid"></div><div class="grain"></div></div>
-<header class="top">
-  <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="30" height="30">kept</a>
-  <nav aria-label="Main"><a href="/#services">Services</a><a href="/#why">Why</a><a href="/#how">How it works</a><a href="/#start">Quick start</a><a href="/help">Help</a></nav>
-  <a class="btn small" href="https://github.com/keptsh/kept"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span>Star<span class="long"> us on GitHub</span></span></a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="26" height="26">kept</a>
+    <nav class="nav-links" aria-label="Main"><a href="/#services">Services</a><a href="/#get-started">Quick start</a><a href="/#compare">Compare</a><a href="/help">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="btn sm gh" href="https://github.com/keptsh/kept" aria-label="Star kept on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span></a>
+      <a class="btn sm primary" href="/#get-started">Get started</a>
+    </div>
+  </div>
 </header>
 <main id="main">
-  <div class="page-hero">
-    <p class="kicker">Privacy</p>
-    <h1>This site collects nothing.</h1>
-    <p>No cookies, no analytics, no trackers, no accounts and no forms.</p>
+    <div class="page-head">
+    <div class="wrap">
+      <span class="label">Privacy</span>
+      <h1>This site collects nothing.</h1>
+      <p>No cookies, no analytics, no trackers, no accounts and no forms.</p>
+    </div>
   </div>
-  <div class="prose">
-    <div class="card">
-      <p class="stamp">Last changed 26 December 2026</p>
-      <div class="zero"><b>0</b><p>cookies set, scripts from other sites loaded, and pieces of data we collect about you.</p></div>
+  <div class="wrap">
+    <div class="prose">
+      <p class="updated">Last changed 26 December 2026</p>
+      <p class="callout">This site sets no cookies, loads nothing from other sites and collects no data about you.</p>
       <h2>This website</h2>
-      <p>Every file this site uses, including its two fonts, comes from this site. It loads nothing from other servers and stores nothing in your browser. Its one script copies commands to your clipboard when you press Copy, flips the service cards and plays the terminal; it sends nothing anywhere.</p>
+      <p>Every file this site uses, including its two fonts, comes from this site. It loads nothing from other servers and stores nothing in your browser. Its one small script copies commands to your clipboard when you press Copy; it sends nothing anywhere.</p>
       <p>The site is hosted on <strong>Vercel</strong>. Like any web host, Vercel receives your request, including your IP address, to deliver the page, and may keep standard server logs under <a href="https://vercel.com/legal/privacy-policy">its own privacy policy</a>. We have not turned on any analytics there.</p>
       <h2>Links to other sites</h2>
       <p>Links to GitHub and elsewhere take you to sites with their own privacy policies.</p>
@@ -52,12 +58,22 @@
     </div>
   </div>
 </main>
-<footer class="foot">
+<footer class="footer">
   <div class="wrap">
-    <div class="foot-grid">
+    <div class="footer-grid">
       <div>
-        <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="30" height="30">kept</a>
-        <p class="motto">Open source that doesn't get shut down. Self-hostable, AGPL-3.0 replacements for retired AWS services.</p>
+        <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="26" height="26">kept</a>
+        <p class="about">Self-hostable, open-source replacements for retired AWS services.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/#get-started">Get started</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#compare">Compare with AWS</a></li>
+          <li><a href="/help">Help and FAQ</a></li>
+          <li><a href="/help#trouble">Troubleshooting</a></li>
+        </ul>
       </div>
       <div>
         <h2>Services</h2>
@@ -73,28 +89,26 @@
         </ul>
       </div>
       <div>
-        <h2>Run it</h2>
+        <h2>Open source</h2>
         <ul>
-          <li><a href="/#start">Quick start</a></li>
+          <li><a href="https://github.com/keptsh">GitHub</a></li>
+          <li><a href="https://github.com/keptsh/kept">Gateway</a></li>
           <li><a href="/install.sh">install.sh</a></li>
-          <li><a href="/help">Help and FAQ</a></li>
-          <li><a href="/help#trouble">Troubleshooting</a></li>
-          <li><a href="https://github.com/keptsh/kept">The gateway</a></li>
-          <li><a href="https://github.com/keptsh">GitHub organisation</a></li>
+          <li><a href="https://github.com/keptsh/kept/blob/main/LICENSE">AGPL-3.0 licence</a></li>
+          <li><a href="https://github.com/keptsh/kept/issues">Report an issue</a></li>
         </ul>
       </div>
       <div>
-        <h2>The small print</h2>
+        <h2>Legal</h2>
         <ul>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
-          <li><a href="/legal">Legal and trademarks</a></li>
-          <li><a href="https://github.com/keptsh/kept/blob/main/LICENSE">AGPL-3.0 licence</a></li>
+          <li><a href="/legal">Trademarks</a></li>
         </ul>
       </div>
     </div>
-    <div class="fine">
-      <p>kept is an independent open-source project. It is not affiliated with, endorsed by or sponsored by Amazon. AWS and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates, used here only to say what each kept service replaces.</p>
+    <div class="footer-bottom">
+      <p>© 2026 kept. kept is an independent open-source project, not affiliated with or endorsed by Amazon. AWS and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates.</p>
       <p>No cookies. No analytics.</p>
     </div>
   </div>
