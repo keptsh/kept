@@ -26,6 +26,7 @@ func newProxy(name string, target *url.URL) http.Handler {
 			pr.SetURL(target)
 			pr.SetXForwarded()
 			pr.Out.Header.Set("X-Forwarded-Prefix", prefix)
+			dropCookie(pr.Out, sessionCookie)
 		},
 		ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
 			log.Printf("proxy %s %s: %v", name, r.URL.Path, err)
@@ -40,4 +41,16 @@ func stripPrefix(p, prefix string) string {
 		return "/"
 	}
 	return rest
+}
+
+// dropCookie removes one cookie from a request and keeps the others. Services
+// have no use for the app's session.
+func dropCookie(r *http.Request, name string) {
+	cookies := r.Cookies()
+	r.Header.Del("Cookie")
+	for _, c := range cookies {
+		if c.Name != name {
+			r.AddCookie(c)
+		}
+	}
 }

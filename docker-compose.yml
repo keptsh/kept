@@ -5,7 +5,7 @@
 #
 #   docker compose up -d --build
 #
-# The dashboard is at http://localhost:8080 and each service is at
+# The app is at http://localhost:8080 and each service is at
 # http://localhost:8080/<service>/. Only the gateway publishes a port.
 # Set KEPT_SRC if the other repos live somewhere other than "..".
 

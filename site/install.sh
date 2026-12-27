@@ -84,5 +84,5 @@ if [ -f .env ]; then
   p=$(sed -n 's/^KEPT_PORT=\([0-9][0-9]*\).*/\1/p' .env | tail -n 1)
   [ -n "$p" ] && port=$p
 fi
-say "Done. Dashboard: http://localhost:$port"
+say "Done. Open the app: http://localhost:$port"
 say "No API key is set until you put one in $DIR/kept/.env. Set KEPT_API_KEY before others can reach it."

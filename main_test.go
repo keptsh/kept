@@ -130,7 +130,7 @@ func TestAPIKey(t *testing.T) {
 		"button": mustURL(t, btn.URL), "send": mustURL(t, send.URL),
 	}})
 
-	for _, path := range []string{"/", "/api/services", "/button/buttons", "/send/campaigns", "/button/press/../buttons", "/nope"} {
+	for _, path := range []string{"/api/services", "/app/../api/services", "/button/buttons", "/send/campaigns", "/button/press/../buttons", "/nope"} {
 		for _, auth := range []string{"", "Bearer nope", "s3cret"} {
 			resp, m, _ := call(t, g, "GET", path, auth, "")
 			if resp.StatusCode != 401 || m["error"] == nil {
@@ -143,13 +143,9 @@ func TestAPIKey(t *testing.T) {
 	if resp.StatusCode != 200 || m["auth"] != "Bearer s3cret" {
 		t.Fatalf("authorized proxy: %d %v (key must pass through)", resp.StatusCode, m)
 	}
-	resp, _, _ = call(t, g, "GET", "/", "Bearer s3cret", "")
-	if resp.StatusCode != 200 {
-		t.Fatalf("authorized dashboard: %d", resp.StatusCode)
-	}
 
-	// Links handed to other people stay public, as do health checks.
-	for _, path := range []string{"/healthz", "/button/healthz", "/button/press/abc123", "/send/unsubscribe/tok"} {
+	// The app's files, health checks and links handed to other people are public.
+	for _, path := range []string{"/", "/app/app.js", "/healthz", "/button/healthz", "/button/press/abc123", "/send/unsubscribe/tok"} {
 		resp, _, _ := call(t, g, "GET", path, "", "")
 		if resp.StatusCode != 200 {
 			t.Fatalf("public %s: %d", path, resp.StatusCode)
@@ -157,7 +153,7 @@ func TestAPIKey(t *testing.T) {
 	}
 }
 
-func TestDashboardAndStatusAPI(t *testing.T) {
+func TestStatusAPI(t *testing.T) {
 	tc := fakeService(t, "transcode")
 	wrong := fakeService(t, "flags") // configured as "watch": answers with the wrong name
 	dead := httptest.NewServer(http.NotFoundHandler())
@@ -187,16 +183,6 @@ func TestDashboardAndStatusAPI(t *testing.T) {
 	}
 	if s := byName["send"]; s["configured"] != false || s["up"] != false || s["env"] != "KEPT_SEND_URL" {
 		t.Fatalf("send = %v", s)
-	}
-
-	resp, _, html := call(t, g, "GET", "/", "", "")
-	if resp.StatusCode != 200 || !strings.HasPrefix(resp.Header.Get("Content-Type"), "text/html") {
-		t.Fatalf("dashboard: %d %s", resp.StatusCode, resp.Header.Get("Content-Type"))
-	}
-	for _, want := range []string{"1 of 3 configured services up", "transcode", "Amazon Elastic Transcoder", "not configured", "KEPT_SEND_URL", "answered as flags"} {
-		if !strings.Contains(html, want) {
-			t.Errorf("dashboard missing %q", want)
-		}
 	}
 }
 

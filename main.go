@@ -2,8 +2,8 @@
 // Copyright (C) 2026 kept contributors
 
 // Command kept is the kept gateway: one address in front of every kept
-// service. It reverse-proxies /<service>/... to each service and serves a
-// dashboard at / that shows whether each one is up.
+// service. It reverse-proxies /<service>/... to each service and serves an
+// app at / that shows whether each one is up and manages them all.
 package main
 
 import (
@@ -126,30 +126,51 @@ func newGateway(cfg config) *gateway {
 	g.mux.HandleFunc("GET /api/services", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"services": g.statuses(r.Context())})
 	})
-	g.mux.HandleFunc("GET /{$}", g.dashboard)
+	g.mux.HandleFunc("GET /api/session", g.getSession)
+	g.mux.HandleFunc("POST /api/session", g.signIn)
+	g.mux.HandleFunc("DELETE /api/session", g.signOut)
+	app := appHandler()
+	g.mux.Handle("GET /{$}", app)
+	g.mux.Handle("GET /app/", app)
 	g.mux.HandleFunc("/", g.route)
 	return g
 }
 
 func (g *gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	if g.cfg.APIKey != "" && !g.isPublic(r.URL.Path) && !g.authorized(r) {
-		w.Header().Set("WWW-Authenticate", "Bearer")
-		writeError(w, http.StatusUnauthorized, "missing or invalid API key")
+	public, bearer := g.isPublic(r.URL.Path), g.authorized(r)
+	if !bearer && (!public || r.URL.Path == "/api/session") && crossSite(r) {
+		writeError(w, http.StatusForbidden, "cross-site request refused")
 		return
+	}
+	if g.cfg.APIKey != "" && !public && !bearer {
+		if !g.hasSession(r) {
+			w.Header().Set("WWW-Authenticate", "Bearer")
+			writeError(w, http.StatusUnauthorized, "missing or invalid API key")
+			return
+		}
+		// The services know the key, not the app's cookie.
+		r.Header.Set("Authorization", "Bearer "+g.cfg.APIKey)
 	}
 	g.mux.ServeHTTP(w, r)
 }
 
 func (g *gateway) authorized(r *http.Request) bool {
+	if g.cfg.APIKey == "" {
+		return false // a header proves nothing when there is no key
+	}
 	got, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 	return ok && subtle.ConstantTimeCompare([]byte(got), []byte(g.cfg.APIKey)) == 1
 }
 
 // isPublic reports whether a path is reachable without the API key: the
-// gateway's /healthz, each service's /healthz, and the links a service hands
+// app's own files and sign-in, every /healthz, and the links a service hands
 // to other people (button presses, unsubscribe links).
 func (g *gateway) isPublic(path string) bool {
-	if path == "/healthz" {
+	switch path {
+	case "/", "/healthz", "/api/session":
+		return true
+	}
+	if strings.HasPrefix(path, "/app/") && !strings.Contains(path, "..") {
 		return true
 	}
 	name, rest := splitService(path)

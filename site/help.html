@@ -14,7 +14,7 @@
 <meta property="og:image" content="/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/kept.css">
@@ -60,7 +60,7 @@
         <h2>The basics</h2>
         <details>
           <summary>What is kept?</summary>
-          <div><p>A set of self-hostable, open-source replacements for AWS services that Amazon has retired. Each one is a small Go service in its own repo with its own Docker image. A gateway, also called <code>kept</code>, puts them behind one address with a dashboard and one API key.</p></div>
+          <div><p>A set of self-hostable, open-source replacements for AWS services that Amazon has retired. Each one is a small Go service in its own repo with its own Docker image. A gateway, also called <code>kept</code>, puts them behind one address with an app and one API key.</p></div>
         </details>
         <details>
           <summary>Which services are there, and what do they replace?</summary>
@@ -111,7 +111,7 @@ done
 cd kept
 cp .env.example .env    # optional
 docker compose up -d --build</pre>
-            <p>Or use the <a href="/#install">one-line installer</a>, which does the same steps. The dashboard is at <code>http://localhost:8080</code>.</p>
+            <p>Or use the <a href="/#install">one-line installer</a>, which does the same steps. The app is at <code>http://localhost:8080</code>.</p>
           </div>
         </details>
         <details>
@@ -180,7 +180,7 @@ cd kept &amp;&amp; docker compose up -d --build</pre></div>
             <tr><td><code>docker compose up</code> fails to find a build context such as <code>../transcode</code>.</td><td>The repos must sit side by side, with <code>kept</code> next to the others. Clone the missing ones, or set <code>KEPT_SRC</code> to the folder that holds them.</td></tr>
             <tr><td><code>401</code> with <code>missing or invalid API key</code>.</td><td>A key is set. Send <code>Authorization: Bearer &lt;key&gt;</code> with the same value as <code>KEPT_API_KEY</code> in <code>.env</code>. After changing <code>.env</code>, run <code>docker compose up -d</code> again.</td></tr>
             <tr><td><code>502</code> with <code>&lt;service&gt; is unreachable</code>.</td><td>The gateway cannot reach that service. Check it is running with <code>docker compose ps</code> and read its logs with <code>docker compose logs &lt;service&gt;</code>.</td></tr>
-            <tr><td><code>503</code> with <code>&lt;service&gt; is not configured</code>, or "not configured" on the dashboard.</td><td>The gateway has no URL for it. Set <code>KEPT_&lt;NAME&gt;_URL</code>, for example <code>KEPT_SEND_URL=http://send:8087</code>. The Compose file sets all of them for you.</td></tr>
+            <tr><td><code>503</code> with <code>&lt;service&gt; is not configured</code>, or "not set up" in the app.</td><td>The gateway has no URL for it. Set <code>KEPT_&lt;NAME&gt;_URL</code>, for example <code>KEPT_SEND_URL=http://send:8087</code>. The Compose file sets all of them for you.</td></tr>
             <tr><td>send answers <code>503</code> when you send a campaign.</td><td>SMTP is not set up. Fill in <code>KEPT_SMTP_HOST</code>, <code>KEPT_SMTP_PORT</code>, <code>KEPT_SMTP_USER</code>, <code>KEPT_SMTP_PASS</code> and <code>KEPT_SMTP_FROM</code> in <code>.env</code>.</td></tr>
             <tr><td>Button press links or unsubscribe links point at <code>localhost</code>.</td><td>Set <code>KEPT_PUBLIC_URL</code> to the address people use to reach kept, such as <code>https://kept.example.com</code>.</td></tr>
             <tr><td>inspect answers <code>409</code> when you detect.</td><td>The project has no normal images yet. Upload a few known-good images first; they are labelled <code>normal</code> by default.</td></tr>

@@ -1,6 +1,8 @@
 # kept
 
-One gateway and dashboard for every kept service, plus a Docker Compose file that runs them all.
+One gateway and one app for every kept service, plus a Docker Compose file that runs them all.
+
+![The kept app: service status, counts for each service, and anomalies and failed jobs that need a look](site/assets/app.png)
 
 **Replaces:** nothing on its own. It is the front door for the kept services, which replace retired AWS services.
 
@@ -20,7 +22,7 @@ cp .env.example .env    # optional: set KEPT_API_KEY, SMTP, webhooks
 docker compose up -d --build
 ```
 
-Open http://localhost:8080 for the dashboard. Each service is at `http://localhost:8080/<service>/`, for example:
+Open http://localhost:8080 for the app. Each service is at `http://localhost:8080/<service>/`, for example:
 
 ```sh
 curl localhost:8080/transcode/2012-09-25/presets
@@ -41,6 +43,14 @@ Or with Go:
 KEPT_TRANSCODE_URL=http://localhost:8081 go run .
 ```
 
+## The app
+
+The gateway serves a web app at `/` that manages all seven services: start transcodes, add metrics and alerts, switch flags, build detector models, press buttons, check images and send campaigns.
+
+- **Sign in** with your `KEPT_API_KEY`. Without a key set, it opens straight away, so set one before you expose the port.
+- **Install it** from the browser's menu ("Install" or "Add to Home Screen"). Browsers only offer a full install over `https` or on `localhost`, so put a TLS proxy in front to use it from your phone.
+- It is plain HTML, CSS and JavaScript in [app/](app), built into the binary. There is no build step and it loads nothing from other sites.
+
 ## Services
 
 | Service | Path | Replaces | Retired |
@@ -60,8 +70,10 @@ KEPT_TRANSCODE_URL=http://localhost:8081 go run .
 | Method | Path | What it does |
 |---|---|---|
 | GET | `/healthz` | `{"ok":true,"service":"kept","version":"0.1.0"}` |
-| GET | `/` | Dashboard: each service's `/healthz` status, refreshed every 15 seconds |
-| GET | `/api/services` | The same status as JSON: name, path, configured, up, version, latency, error |
+| GET | `/`, `/app/...` | The app and its files |
+| GET | `/api/session` | Whether a key is needed and whether this browser is signed in |
+| POST / DELETE | `/api/session` | Sign in with `{"key":"..."}` / sign out |
+| GET | `/api/services` | Each service's status: name, path, configured, up, version, latency, error |
 | any | `/<service>/...` | Proxied to that service with the `/<service>` prefix removed. `502` if it is unreachable, `503` if its URL is not set |
 
 The proxy passes the `Authorization` header through, so when the gateway and the services share `KEPT_API_KEY` (as they do in the Compose file), one key works everywhere. It also sets `X-Forwarded-For`, `X-Forwarded-Host`, `X-Forwarded-Proto` and `X-Forwarded-Prefix`.
@@ -70,10 +82,13 @@ The proxy passes the `Authorization` header through, so when the gateway and the
 
 When `KEPT_API_KEY` is set, every route needs `Authorization: Bearer <key>`, except:
 
+- the app's own files and sign-in, which hold no data
 - `/healthz` and each service's `/<service>/healthz`
 - links that services hand to other people: `/button/press/...` (button press URLs) and `/send/unsubscribe/...` (unsubscribe links in emails)
 
 Each service also checks the key itself, so these exceptions match what the services already allow.
+
+Signing in to the app sets an `HttpOnly`, `SameSite=Strict` cookie that lasts 30 days. Changing `KEPT_API_KEY` signs everyone out. Requests that another website's page makes a browser send are refused, unless they carry the key or use one of the public links above.
 
 ## Configuration
 
@@ -89,7 +104,7 @@ Each service also checks the key itself, so these exceptions match what the serv
 | `KEPT_INSPECT_URL` | (unset) | Base URL of inspect |
 | `KEPT_SEND_URL` | (unset) | Base URL of send |
 
-A service whose URL is unset shows as "not configured" on the dashboard. The gateway keeps no data, so `KEPT_DATA` is not used here. The Compose file's own settings are listed in [.env.example](.env.example).
+A service whose URL is unset shows as "not set up" in the app. The gateway keeps no data, so `KEPT_DATA` is not used here. The Compose file's own settings are listed in [.env.example](.env.example).
 
 ## Development
 

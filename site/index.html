@@ -6,15 +6,15 @@
 <meta charset="utf-8">
 <title>kept · Open source that doesn't get shut down</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="kept rebuilds eight retired AWS services as small, open-source Go programs you run yourself. One gateway, one dashboard, one API key.">
+<meta name="description" content="kept rebuilds eight retired AWS services as small, open-source Go programs you run yourself. One gateway, one app, one API key.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="kept · Open source that doesn't get shut down">
-<meta property="og:description" content="kept rebuilds eight retired AWS services as small, open-source Go programs you run yourself. One gateway, one dashboard, one API key.">
+<meta property="og:description" content="kept rebuilds eight retired AWS services as small, open-source Go programs you run yourself. One gateway, one app, one API key.">
 <meta property="og:image" content="/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/kept.css">
@@ -41,7 +41,7 @@
     <div class="wrap hero-top">
       <h1 id="hero-title">Open source that doesn’t get shut&nbsp;down.</h1>
       <div class="hero-side">
-        <p>kept rebuilds eight retired AWS services as small Go programs you run on your own servers. One gateway, one dashboard, one API key.</p>
+        <p>kept rebuilds eight retired AWS services as small Go programs you run on your own servers. One gateway, one app, one API key.</p>
         <div class="buttons">
           <a class="btn white" href="#get-started">Get started</a>
           <a class="btn line" href="https://github.com/keptsh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
@@ -308,33 +308,16 @@ orders is ready in orders</code></pre>
     <div class="wrap">
       <div class="section-head">
         <h2 id="gateway-title">One front door for everything.</h2>
-        <p>The gateway puts every service behind a single port and shows you what is up.</p>
+        <p>The gateway puts every service behind a single port, with an app to run them all.</p>
       </div>
       <figure class="frame">
         <div class="frame-bar"><span class="frame-url">localhost:8080</span></div>
-        <div class="dash" tabindex="0" role="region" aria-label="Dashboard preview">
-          <div class="dash-head"><img src="/assets/kept-64.png" alt="" width="24" height="24"><strong>kept</strong></div>
-          <p class="motto">Open source that doesn't get shut down. 7 of 7 configured services up.</p>
-          <table>
-            <caption class="sr-only">Service status as the kept dashboard shows it</caption>
-            <thead><tr><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Replaces</th><th scope="col">Path</th></tr></thead>
-            <tbody>
-              <tr><td>transcode</td><td><span class="status">up · v0.1.0 · 0 ms</span></td><td>Amazon Elastic Transcoder <small>(retired Nov 13, 2025)</small></td><td><code>/transcode/</code></td></tr>
-              <tr><td>watch</td><td><span class="status">up · v0.1.0 · 0 ms</span></td><td>Amazon Lookout for Metrics <small>(retired Oct 10, 2025)</small></td><td><code>/watch/</code></td></tr>
-              <tr><td>flags</td><td><span class="status">up · v0.1.0 · 0 ms</span></td><td>Amazon CloudWatch Evidently <small>(retired Oct 17, 2025)</small></td><td><code>/flags/</code></td></tr>
-              <tr><td>rules</td><td><span class="status">up · v0.1.0 · 1 ms</span></td><td>AWS IoT Events <small>(retired May 20, 2026)</small></td><td><code>/rules/</code></td></tr>
-              <tr><td>button</td><td><span class="status">up · v0.1.0 · 1 ms</span></td><td>AWS IoT 1-Click <small>(retired Jan 29, 2025)</small></td><td><code>/button/</code></td></tr>
-              <tr><td>inspect</td><td><span class="status">up · v0.1.0 · 0 ms</span></td><td>Amazon Lookout for Vision <small>(retired Oct 31, 2025)</small></td><td><code>/inspect/</code></td></tr>
-              <tr><td>send</td><td><span class="status">up · v0.1.0 · 1 ms</span></td><td>Amazon Pinpoint (email) <small>(retired Oct 30, 2026)</small></td><td><code>/send/</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <figcaption class="sr-only">The gateway dashboard, recreated from a local run.</figcaption>
+        <img class="shot" src="/assets/app.png" width="2560" height="1600" loading="lazy" alt="The kept app's overview page. It says everything is running, with a card for each of the seven services showing its jobs, metrics, flags, models, buttons, projects or campaigns, and a list of anomalies and failed jobs that need a look.">
       </figure>
       <div class="trio">
+        <div><h3>One app</h3><p>Start transcodes, switch flags, press buttons, check images and send campaigns from one place. Install it from your browser on a computer or phone.</p></div>
         <div><h3>One port</h3><p>Only the gateway is published. The services talk to it over the private Compose network.</p></div>
-        <div><h3>One key</h3><p>Set <code>KEPT_API_KEY</code> once. The gateway and every service check the same Bearer token.</p></div>
-        <div><h3>One status page</h3><p>Health checks refresh every 15 seconds, with the same data as JSON at <code>/api/services</code>.</p></div>
+        <div><h3>One key</h3><p>Set <code>KEPT_API_KEY</code> once. You sign in to the app with it, and your code sends it as a Bearer token.</p></div>
       </div>
     </div>
   </section>
