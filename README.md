@@ -6,7 +6,7 @@ One gateway and one app for every kept service, plus a Docker Compose file that 
 
 **Replaces:** nothing on its own. It is the front door for the kept services, which replace retired AWS services.
 
-Part of [kept](https://github.com/keptsh): open source that doesn't get shut down.
+Part of [kept](https://keptsh.vercel.app): open source that doesn't get shut down.
 
 ## Quick start
 
