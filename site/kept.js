@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 kept contributors
 //
-// The kept website's only script: Copy buttons, the service tabs and the small-screen menu.
+// The kept website's only script: Copy buttons, the service tabs, the small-screen menu and
+// sending old links such as /#compare to the page that section is on now.
 // It sends nothing anywhere. Without it every service is listed in full and the menu still opens.
 "use strict";
 
@@ -12,10 +13,10 @@ function copyButtons() {
     const code = button.closest(".code-head").nextElementSibling;
     button.hidden = false;
     button.addEventListener("click", async () => {
-      // Copy the commands only: leave out "# comments" on their own lines.
+      // Copy the commands only: leave out "# comments" on their own lines, but keep "#!".
       const text = code.textContent
         .split("\n")
-        .filter((line) => !/^\s*#/.test(line))
+        .filter((line) => !/^\s*#(?!!)/.test(line))
         .join("\n")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
@@ -79,7 +80,7 @@ function serviceTabs() {
     });
   });
 
-  // Links to a service, such as the bars at the top of the page, open its tab.
+  // Links to a service, such as the bars on the homepage, open its tab.
   const show = (hash) => {
     const index = panels.findIndex((panel) => "#" + panel.id === hash);
     if (index < 0) return false;
@@ -87,12 +88,6 @@ function serviceTabs() {
     document.querySelector(".explorer").scrollIntoView();
     return true;
   };
-  for (const link of document.querySelectorAll(".lines a")) {
-    link.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-      if (show(link.hash)) event.preventDefault();
-    });
-  }
   addEventListener("hashchange", () => show(location.hash));
   select(0);
   show(location.hash);
@@ -111,7 +106,19 @@ function menu() {
   });
 }
 
+// The homepage used to hold every section.
+function oldLinks() {
+  if (location.pathname !== "/") return;
+  const id = location.hash.slice(1);
+  const page = {
+    services: "services", gateway: "app", compare: "compare", "open-source": "open-source", faq: "help",
+    "get-started": "start", how: "start", install: "start",
+  }[id] || (/^svc-[a-z]+$/.test(id) && "services#" + id);
+  if (page) location.replace("/" + page);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  oldLinks();
   copyButtons();
   serviceTabs();
   menu();

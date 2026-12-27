@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 kept contributors -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services · kept</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The eight kept services: what each replaces, what it does, and a real request and response.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Services · kept">
+<meta property="og:description" content="The eight kept services: what each replaces, what it does, and a real request and response.">
+<meta property="og:url" content="https://keptsh.vercel.app/services">
+<meta property="og:image" content="https://keptsh.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kept.css">
+<script src="/kept.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="28" height="28">kept</a>
+    <nav class="nav-links" aria-label="Main"><a href="/services" aria-current="page">Services</a><a href="/app">App</a><a href="/compare">Compare</a><a href="/open-source">Open source</a><a href="/help">Help</a></nav>
+    <div class="nav-actions">
+      <a class="btn sm quiet gh" href="https://github.com/keptsh/kept" aria-label="kept on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <a class="btn sm primary" href="/start">Get started</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+        <nav aria-label="Menu"><a href="/start">Get started</a><a href="/services" aria-current="page">Services</a><a href="/app">App</a><a href="/compare">Compare</a><a href="/open-source">Open source</a><a href="/help">Help</a><a href="https://github.com/keptsh">GitHub</a></nav>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <header class="intro">
+    <div class="wrap">
+      <h1>Eight services. Run all of them, or just one.</h1>
+      <p>Each is a single Go program with its own repo, Docker image, tests and CI. It stores plain files and speaks JSON over HTTP.</p>
+    </div>
+  </header>
+  <section class="section lead">
+    <div class="wrap">
+      <div class="explorer">
+        <nav class="tabs" aria-label="kept services">
+        <a href="#svc-transcode" class="on"><b>transcode</b><span>Video and audio transcoding</span></a>
+        <a href="#svc-watch"><b>watch</b><span>Anomaly detection for metrics</span></a>
+        <a href="#svc-flags"><b>flags</b><span>Feature flags and experiments</span></a>
+        <a href="#svc-rules"><b>rules</b><span>State machines for devices</span></a>
+        <a href="#svc-button"><b>button</b><span>Buttons that call webhooks</span></a>
+        <a href="#svc-inspect"><b>inspect</b><span>Visual inspection</span></a>
+        <a href="#svc-send"><b>send</b><span>Email campaigns</span></a>
+        <a href="#svc-starter"><b>starter</b><span>Project scaffolding</span></a>
+        </nav>
+        <div class="panels">
+        <article class="panel on" id="svc-transcode">
+          <div class="panel-text">
+            <h3>Video and audio transcoding</h3>
+            <p class="replaces">Replaces Amazon Elastic Transcoder, retired Nov 13, 2025</p>
+            <p>An Elastic Transcoder-shaped API over ffmpeg. The paths and the ids of the built-in presets are the ones your code already uses.</p>
+            <ul><li>Pipelines, presets and jobs</li><li>H.264/AAC mp4, m4a and mp3 output</li><li>Buckets are directories on your disk</li></ul>
+            <a class="more" href="https://github.com/keptsh/transcode">Read the transcode docs</a>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Request</span><button class="copy" type="button" hidden>Copy</button></div>
+            <pre><code>curl localhost:8080/transcode/2012-09-25/presets/1351620000001-000010</code></pre>
+            <div class="code-head"><span>Response</span></div>
+            <pre class="res"><code>{"Preset": {
+  "Id": "1351620000001-000010",
+  "Name": "System preset: Generic 720p",
+  "Container": "mp4",
+  "Type": "System",
+  "Video": {"Codec": "H.264", "BitRate": "2400",
+    "MaxWidth": "1280", "MaxHeight": "720",
+    "FrameRate": "auto"},
+  "Audio": {"Codec": "AAC", "BitRate": "160",
+    "SampleRate": "44100", "Channels": "2"}}}</code></pre>
+          </div>
+        </article>
+        <article class="panel" id="svc-watch">
+          <div class="panel-text">
+            <h3>Anomaly detection for metrics</h3>
+            <p class="replaces">Replaces Amazon Lookout for Metrics, retired Oct 10, 2025</p>
+            <p>Post metric points and get told when one looks wrong. Each point is scored against a moving average of what came before it.</p>
+            <ul><li>EWMA z-score on every point</li><li>Threshold and webhook per metric</li><li>Alerts that Discord and Slack accept as they are</li></ul>
+            <a class="more" href="https://github.com/keptsh/watch">Read the watch docs</a>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Request</span><button class="copy" type="button" hidden>Copy</button></div>
+            <pre><code>curl localhost:8080/watch/metrics/cpu/points \
+  -d '{"value": 97}'</code></pre>
+            <div class="code-head"><span>Response</span></div>
+            <pre class="res"><code>{"anomalies": 1,
+ "metric": "cpu",
+ "results": [
+   {"value": 97,
+    "z": 62.98965673618253,
+    "anomaly": true}]}</code></pre>
+          </div>
+        </article>
+        <article class="panel" id="svc-flags">
+          <div class="panel-text">
+            <h3>Feature flags and experiments</h3>
+            <p class="replaces">Replaces Amazon CloudWatch Evidently, retired Oct 17, 2025</p>
+            <p>Roll a feature out by percentage and measure what it does. The same user always gets the same variation.</p>
+            <ul><li>Weighted splits and per-user overrides</li><li>A/B experiments on any flag</li><li>Count, sum and mean per variation</li></ul>
+            <a class="more" href="https://github.com/keptsh/flags">Read the flags docs</a>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Request</span><button class="copy" type="button" hidden>Copy</button></div>
+            <pre><code>curl localhost:8080/flags/evaluate \
+  -d '{"flag": "new-checkout",
+       "entity_id": "user-42"}'</code></pre>
+            <div class="code-head"><span>Response</span></div>
+            <pre class="res"><code>{"flag": "new-checkout",
+ "entity_id": "user-42",
+ "variation": "off",
+ "value": false,
+ "reason": "split"}</code></pre>
+          </div>
+        </article>
+        <article class="panel" id="svc-rules">
+          <div class="panel-text">
+            <h3>State machines for devices</h3>
+            <p class="replaces">Replaces AWS IoT Events, retired May 20, 2026</p>
+            <p>Feed JSON in and kept runs one state machine per device, firing your webhooks when a device changes state.</p>
+            <ul><li>A small condition language: temp &gt; 80</li><li>One detector per device key</li><li>Webhooks on transition or on entry</li></ul>
+            <a class="more" href="https://github.com/keptsh/rules">Read the rules docs</a>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Request</span><button class="copy" type="button" hidden>Copy</button></div>
+            <pre><code>curl localhost:8080/rules/inputs/telemetry \
+  -d '{"device": {"id": "pump-1"},
+       "temp": 91}'</code></pre>
+            <div class="code-head"><span>Response</span></div>
+            <pre class="res"><code>{"input": "telemetry",
+ "results": [
+   {"detector_model": "overheat",
+    "key": "pump-1",
+    "from": "normal",
+    "to": "alarm",
+    "created": true,
+    "transitioned": true,
+    "actions_fired": 0}]}</code></pre>
+          </div>
+        </article>
+        <article class="panel" id="svc-button">
+          <div class="panel-text">
+            <h3>Buttons that call webhooks</h3>
+            <p class="replaces">Replaces AWS IoT 1-Click, retired Jan 29, 2025</p>
+            <p>A virtual button is a secret URL. Open it from a phone, a script or a device and your webhooks fire.</p>
+            <ul><li>Single, double and long presses</li><li>Press history with every delivery result</li><li>Rotate the secret whenever you need to</li></ul>
+            <a class="more" href="https://github.com/keptsh/button">Read the button docs</a>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Request</span><button class="copy" type="button" hidden>Copy</button></div>
+            <pre><code>curl "localhost:8080/button/press/$TOKEN?type=double"</code></pre>
+            <div class="code-head"><span>Response</span></div>
+            <pre class="res"><code>{"id": "fb1c6a03cea85b26",
+ "button_id": "5239767f9207555d",
+ "click_type": "DOUBLE",
+ "at": "2026-12-27T03:53:10.690037292Z",
+ "deliveries": []}</code></pre>
+          </div>
+        </article>
+        <article class="panel" id="svc-inspect">
+          <div class="panel-text">
+            <h3>Visual inspection</h3>
+            <p class="replaces">Replaces Amazon Lookout for Vision, retired Oct 31, 2025</p>
+            <p>Upload images of good parts, then check new ones against them. Made for fixed cameras with steady framing and light.</p>
+            <ul><li>A score and the reason behind it</li><li>Threshold per project</li><li>Optional second opinion from a vision model</li></ul>
+            <a class="more" href="https://github.com/keptsh/inspect">Read the inspect docs</a>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Request</span><button class="copy" type="button" hidden>Copy</button></div>
+            <pre><code>curl localhost:8080/inspect/projects/bolts/detect \
+  -H "Content-Type: image/png" \
+  --data-binary @new.png</code></pre>
+            <div class="code-head"><span>Response</span></div>
+            <pre class="res"><code>{"project": "bolts",
+ "is_anomalous": true,
+ "anomaly_score": 0.121,
+ "threshold": 0.1,
+ "reason": "distance to the nearest normal
+   image is above the threshold",
+ "nearest_normal": {
+   "image_id": "e85a5bdd6ed3422c",
+   "score": 0.121, "hash_distance": 0.125,
+   "pixel_distance": 0.117}}</code></pre>
+          </div>
+        </article>
+        <article class="panel" id="svc-send">
+          <div class="panel-text">
+            <h3>Email campaigns</h3>
+            <p class="replaces">Replaces Amazon Pinpoint (email), retired Oct 30, 2026</p>
+            <p>Contacts, segments, templates and campaigns, sent through the SMTP server you already have.</p>
+            <ul><li>Segments built from contact tags</li><li>One-click unsubscribe in every email</li><li>Rate-limited sending with a full log</li></ul>
+            <a class="more" href="https://github.com/keptsh/send">Read the send docs</a>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Request</span><button class="copy" type="button" hidden>Copy</button></div>
+            <pre><code>curl localhost:8080/send/segments \
+  -d '{"name": "Newsletter",
+       "tags": ["news"]}'</code></pre>
+            <div class="code-head"><span>Response</span></div>
+            <pre class="res"><code>{"id": "1e899e55065dbd29",
+ "name": "Newsletter",
+ "tags": ["news"],
+ "match": "any"}</code></pre>
+          </div>
+        </article>
+        <article class="panel" id="svc-starter">
+          <div class="panel-text">
+            <h3>Project scaffolding</h3>
+            <p class="replaces">Replaces AWS CodeStar, retired Jul 25, 2024</p>
+            <p>A command-line tool that writes a new project with tests, CI and a Dockerfile already in place.</p>
+            <ul><li>Go API, Node API and static site templates</li><li>GitHub Actions workflow included</li><li>Templates built into one binary</li></ul>
+            <a class="more" href="https://github.com/keptsh/starter">Read the starter docs</a>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Command</span><button class="copy" type="button" hidden>Copy</button></div>
+            <pre><code>./kept-starter new go-api orders</code></pre>
+            <div class="code-head"><span>Output</span></div>
+            <pre class="res"><code>created orders/.github/workflows/ci.yml
+created orders/.gitignore
+created orders/Dockerfile
+created orders/README.md
+created orders/go.mod
+created orders/main.go
+created orders/main_test.go
+
+orders is ready in orders</code></pre>
+          </div>
+        </article>
+        </div>
+      </div>
+      <p class="note">Responses are from a local run of v0.1.0, reformatted to fit. If you set an API key, add <code>-H "Authorization: Bearer $KEPT_API_KEY"</code>.</p>
+    </div>
+  </section>
+  <section class="section soft next" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 id="next-title">Where next?</h2>
+      <ul>
+        <li><a href="/app"><b>App</b><span>Manage every service from one place</span></a></li>
+        <li><a href="/start"><b>Get started</b><span>Install it with one command, or put it on a server</span></a></li>
+        <li><a href="/compare"><b>Compare with AWS</b><span>What was retired, when, and what replaces it</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/kept-64.png" alt="" width="28" height="28">kept</a>
+        <p class="about">Open source that doesn't get shut down.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/start">Get started</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/app">App</a></li>
+          <li><a href="/compare">Compare with AWS</a></li>
+          <li><a href="/help">Help and FAQ</a></li>
+          <li><a href="/help#trouble">Troubleshooting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul class="two">
+          <li><a href="https://github.com/keptsh/transcode">transcode</a></li>
+          <li><a href="https://github.com/keptsh/watch">watch</a></li>
+          <li><a href="https://github.com/keptsh/flags">flags</a></li>
+          <li><a href="https://github.com/keptsh/rules">rules</a></li>
+          <li><a href="https://github.com/keptsh/button">button</a></li>
+          <li><a href="https://github.com/keptsh/inspect">inspect</a></li>
+          <li><a href="https://github.com/keptsh/send">send</a></li>
+          <li><a href="https://github.com/keptsh/starter">starter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Open source</h2>
+        <ul>
+          <li><a href="https://github.com/keptsh">GitHub</a></li>
+          <li><a href="/install.sh">install.sh</a></li>
+          <li><a href="https://github.com/keptsh/kept/blob/main/LICENSE">AGPL-3.0 licence</a></li>
+          <li><a href="https://github.com/keptsh/kept/issues">Report an issue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/legal">Trademarks</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 kept. kept is an independent open-source project, not affiliated with or endorsed by Amazon. AWS and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates.</p>
+      <p>No cookies. No analytics.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
