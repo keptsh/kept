@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1
+# Everything in one container: the gateway, its app and all seven services.
+# For hosts that run a single container, such as Render. On your own machine or
+# server, docker-compose.yml is the better choice.
+FROM golang:1.27-alpine AS build
+RUN apk add --no-cache git
+WORKDIR /src
+COPY go.mod *.go ./kept/
+COPY app ./kept/app
+RUN set -e; mkdir /out; export CGO_ENABLED=0; \
+    for s in transcode watch flags rules button inspect send; do \
+      git clone --quiet --depth 1 "https://github.com/keptsh/$s"; \
+    done; \
+    for s in kept transcode watch flags rules button inspect send; do \
+      (cd "$s" && go build -trimpath -ldflags="-s -w" -o "/out/$s" .); \
+    done
+
+FROM alpine:3.22
+RUN apk add --no-cache ffmpeg \
+ && adduser -D -H -u 10001 kept \
+ && mkdir -p /data && chown kept:kept /data
+COPY --from=build /out/ /opt/kept/
+COPY all-in-one.sh /opt/kept/all-in-one.sh
+USER kept
+ENV PORT=8080 KEPT_DATA=/data
+EXPOSE 8080
+ENTRYPOINT ["sh", "/opt/kept/all-in-one.sh"]

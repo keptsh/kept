@@ -43,6 +43,14 @@ Or with Go:
 KEPT_TRANSCODE_URL=http://localhost:8081 go run .
 ```
 
+## Try it online for free
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/keptsh/kept)
+
+This runs the gateway and every service as one free web service on Render, from `Dockerfile.all` and `render.yaml`. Render makes an API key for you: it is `KEPT_API_KEY` on the service's Environment page.
+
+It is for trying kept out. Render's free services sleep after 15 minutes without visitors, and **everything you saved is erased** each time they sleep or restart. They also block the usual email ports (25, 465 and 587). Use Docker Compose for anything you want to keep.
+
 ## The app
 
 The gateway serves a web app at `/` that manages all seven services: start transcodes, add metrics and alerts, switch flags, build detector models, press buttons, check images and send campaigns.

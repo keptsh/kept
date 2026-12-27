@@ -1,0 +1,13 @@
+# Runs all of kept as one free web service on Render:
+# https://render.com/deploy?repo=https://github.com/keptsh/kept
+services:
+  - type: web
+    name: kept
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile.all
+    healthCheckPath: /healthz
+    envVars:
+      - key: KEPT_API_KEY
+        generateValue: true

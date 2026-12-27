@@ -24,3 +24,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t kept:ci .
+
+  all-in-one:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.all -t kept:all .
+      - name: start it and check that every service is up
+        run: |
+          docker run -d --name kept -m 512m -e KEPT_API_KEY=ci-key -e PORT=10000 -p 10000:10000 kept:all
+          for i in $(seq 20); do
+            up=$(curl -fsS -H 'Authorization: Bearer ci-key' localhost:10000/api/services | jq '[.services[] | select(.up)] | length') || up=0
+            [ "$up" = 7 ] && exit 0
+            sleep 1
+          done
+          docker logs kept
+          exit 1
