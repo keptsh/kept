@@ -33,7 +33,7 @@ function signIn(message) {
           await api("POST", "/api/session", { key: key.value });
           start();
         } catch (err) {
-          error.textContent = err.status === 401 ? "That key doesn't match. Check KEPT_API_KEY in kept/.env." : err.message;
+          error.textContent = err.status === 401 ? "That key doesn't match. Use the value of KEPT_API_KEY from your .env file, or from your host's environment settings." : err.message;
           error.hidden = false;
           key.select();
         }
